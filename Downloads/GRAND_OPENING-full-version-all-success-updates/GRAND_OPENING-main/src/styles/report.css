@@ -1,0 +1,719 @@
+.report-stage { display: grid; gap: 24px; justify-items: center; padding: 16px 0 40px; }
+.pdf-page {
+  width: 960px;
+  height: 540px;
+  background: #fff;
+  color: #0b0f19;
+  position: relative;
+  overflow: hidden;
+  font-family: Arial, Helvetica, sans-serif;
+  box-shadow: 0 20px 60px rgba(0,0,0,.18);
+}
+.pdf-page * { box-sizing: border-box; }
+.pdf-logo { position: absolute; left: 18px; top: 14px; width: 48px; height: 42px; background: #fff; }
+.pdf-logo .fg { height: 13px; background: #00a651; }
+.pdf-logo .fw { height: 14px; display: flex; align-items: center; justify-content: center; font-size: 6.5px; font-weight: 700; color: #00a651; }
+.pdf-logo .fb { height: 13px; background: #0072bc; }
+.pdf-title-row { display: flex; align-items: flex-start; gap: 10px; padding: 17px 24px 0 76px; min-height: 62px; overflow: hidden; }
+.pdf-title-row h2 { margin: 0; max-width: 820px; font-size: 30px; line-height: 1.03; font-weight: 800; letter-spacing: -1.2px; white-space: normal; }
+.pdf-subtitle { font-size: 16px; font-weight: 800; white-space: nowrap; padding-top: 8px; }
+.cover-page-pdf { background: linear-gradient(90deg, #fff 0%, #fff 58%, #f1f5f9 58%, #f1f5f9 100%); }
+.cover-bars { position: absolute; left: 0; top: 30px; width: 548px; }
+.cover-bars .green { height: 28px; background: #00a651; }
+.cover-bars .blue { margin-top: 14px; height: 22px; background: #009fe3; }
+.cover-left { position: absolute; left: 26px; top: 150px; width: 498px; }
+.cover-left h1 { margin: 0; font-size: 32px; line-height: 1.16; font-weight: 800; letter-spacing: -1px; }
+.cover-store { font-size: 22px; font-weight: 800; margin: 34px 0 22px; text-transform: uppercase; line-height: 1.08; overflow-wrap: anywhere; }
+.cover-info { display: grid; grid-template-columns: 172px 14px 1fr; row-gap: 7px; font-size: 15.5px; line-height: 1.18; }
+.cover-info b { font-weight: 800; overflow-wrap: anywhere; }
+.cover-photo { position: absolute; right: 18px; top: 18px; width: 398px; height: 504px; object-fit: cover; background: #e5e7eb; }
+.cover-placeholder { position: absolute; right: 18px; top: 18px; width: 398px; height: 504px; background: linear-gradient(135deg,#e5e7eb,#f8fafc); display: flex; align-items: center; justify-content: center; font-size: 22px; color: #64748b; }
+.crew-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 10px; padding: 54px 30px 0; }
+.crew-card-pdf { text-align: center; min-width: 0; }
+.crew-card-pdf img, .crew-card-pdf .avatar-pdf { width: 100%; height: 132px; object-fit: cover; background: #d7dce1; display: block; }
+.avatar-pdf { position: relative; }
+.avatar-pdf:before { content: ''; position: absolute; width: 52px; height: 52px; border-radius: 999px; background: #aab2bb; left: 50%; top: 22px; transform: translateX(-50%); }
+.avatar-pdf:after { content: ''; position: absolute; width: 90px; height: 66px; border-radius: 50% 50% 0 0; background: #aab2bb; left: 50%; bottom: 0; transform: translateX(-50%); }
+.crew-card-pdf .name { margin-top: 7px; font-weight: 800; font-size: 13.5px; line-height: 1.08; text-transform: uppercase; min-height: 29px; overflow: hidden; }
+.crew-card-pdf .nik, .crew-card-pdf .level { font-size: 12.5px; line-height: 1.1; }
+.pdf-table { width: calc(100% - 44px); margin: 8px 22px 0; border-collapse: collapse; table-layout: fixed; }
+.pdf-table th, .pdf-table td { border: .8px solid #1f2937; padding: 3px 4px; font-size: 8.2px; line-height: 1.16; vertical-align: middle; overflow-wrap: anywhere; }
+.pdf-table tbody td { min-height: 24px; }
+.pdf-table th { background: #e5e7eb; font-weight: 800; text-align: center; }
+.pdf-table .name-col { width: 112px; font-weight: 800; }
+.pdf-table .check-col { width: 22px; text-align: center; font-weight: 800; }
+.pdf-table .text-col { width: 132px; }
+.pdf-table .suggest-col { width: 76px; text-align: center; }
+.pdf-table .time-col { width: 42px; text-align: center; font-weight: 800; }
+.rotate-head { height: 78px; width: 22px; padding: 0 !important; }
+.rotate-head > div { transform: rotate(-90deg); white-space: nowrap; width: 74px; margin-left: -27px; font-size: 6.7px; line-height: 1; }
+.time-head > div { width: 82px; margin-left: -31px; }
+.group-head { height: 20px; font-size: 8px !important; }
+.behavior-pdf-table { margin-top: 8px; }
+.behavior-pdf-table th, .behavior-pdf-table td { font-size: 8px; }
+.speed-page .pdf-table th, .speed-page .pdf-table td { font-size: 7.2px; }
+.speed-crew-table .name-col { width: 94px; }
+.speed-crew-table .text-col { width: 106px; }
+.speed-crew-table .check-col { width: 21px; }
+.speed-crew-table .time-col { width: 42px; }
+.speed-crew-table .rotate-head { height: 76px; }
+.speed-crew-table .rotate-head > div { width: 72px; margin-left: -27px; font-size: 6.2px; }
+.team-speed-page .pdf-title-row h2 { max-width: 520px; }
+.team-pdf-table { position: absolute; left: 24px; right: 24px; top: 70px; width: calc(100% - 48px); border-collapse: collapse; table-layout: fixed; }
+.team-pdf-table th, .team-pdf-table td { border: .9px solid #111827; padding: 4px; font-size: 8.6px; line-height: 1.15; vertical-align: middle; overflow-wrap: anywhere; white-space: pre-line; }
+.team-pdf-table th { height: 32px; background: #e5e7eb; font-weight: 800; text-align: center; }
+.team-pdf-table .team-col { width: 108px; }
+.team-pdf-table .target-col { width: 58px; text-align: center; font-weight: 800; }
+.team-pdf-table .actual-col { width: 58px; text-align: center; font-weight: 800; }
+.team-members-pdf { font-size: 10px !important; font-weight: 800; text-align: center; }
+.yellow-pdf { background: #fff7cc; font-weight: 800; text-align: center; }
+.products-cell { padding: 0 !important; }
+.trx-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.trx-table td, .trx-table th { border: .6px solid #1f2937; padding: 2px 3px; font-size: 6.9px; line-height: 1.05; }
+.trx-table th { background: #d9f99d; font-weight: 800; }
+.summary-table { width: calc(100% - 90px); margin: 38px auto 0; border-collapse: collapse; table-layout: fixed; }
+.summary-table th, .summary-table td { border: 1px solid #111827; padding: 8px 10px; font-size: 13.2px; line-height: 1.18; vertical-align: top; white-space: pre-line; overflow-wrap: anywhere; }
+.summary-table th { font-size: 18px; text-align: center; font-weight: 800; }
+.summary-table td:first-child { width: 24%; font-weight: 800; }
+.photo-grid-pdf { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; padding: 46px 26px 0; }
+.photo-grid-pdf img, .photo-grid-pdf .photo-empty { width: 100%; height: 190px; object-fit: cover; background: #e5e7eb; border: 1px solid #e5e7eb; }
+.layout-grid-pdf { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 74px 24px 0; }
+.layout-grid-pdf img, .layout-grid-pdf .photo-empty { width: 100%; height: 418px; object-fit: cover; background: #e5e7eb; }
+.planogram-grid-pdf { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 74px 24px 0; }
+.planogram-grid-pdf img, .planogram-grid-pdf .photo-empty { width: 100%; height: 418px; object-fit: cover; background: #e5e7eb; }
+.thankyou { display: flex; height: 100%; align-items: center; justify-content: center; font-size: 40px; font-weight: 400; }
+.print-toolbar { position: sticky; top: 72px; z-index: 30; display: flex; gap: 10px; align-items: center; justify-content: center; padding: 12px; background: rgba(245,247,251,.9); backdrop-filter: blur(8px); }
+
+@media print {
+  body { background: #fff; }
+  .topbar, .print-toolbar, .quick-nav, .no-print { display: none !important; }
+  .container { width: 100%; margin: 0; }
+  .report-stage { display: block; padding: 0; }
+  .pdf-page { box-shadow: none; break-after: page; page-break-after: always; transform: none; margin: 0; }
+  @page { size: 960pt 540pt; margin: 0; }
+}
+
+/* v3 PDF precision pass */
+.report-stage { overflow-x: auto; padding: 14px 0 44px; }
+.pdf-page { isolation: isolate; }
+.pdf-title-row { padding-top: 16px; min-height: 60px; }
+.pdf-title-row h2 { font-size: 27px; line-height: 1.02; letter-spacing: -0.8px; }
+.cover-left { top: 142px; width: 500px; }
+.cover-left h1 { font-size: 31px; line-height: 1.12; }
+.cover-store { font-size: 20px; margin: 28px 0 18px; max-height: 50px; }
+.cover-info { grid-template-columns: 162px 14px 1fr; row-gap: 6px; font-size: 14.5px; }
+.cover-photo, .cover-placeholder { right: 20px; top: 22px; width: 386px; height: 496px; object-fit: cover; object-position: center; border-radius: 0; }
+.crew-grid { grid-template-columns: repeat(8, 1fr); gap: 9px 10px; padding: 58px 30px 0; }
+.crew-card-pdf img, .crew-card-pdf .avatar-pdf { height: 126px; aspect-ratio: 3 / 4; object-fit: cover; object-position: center; }
+.crew-card-pdf .name { font-size: 12px; line-height: 1.05; min-height: 26px; }
+.crew-card-pdf .nik, .crew-card-pdf .level { font-size: 10.8px; }
+.pdf-table { width: calc(100% - 52px); margin: 6px 26px 0; table-layout: fixed; }
+.pdf-table th, .pdf-table td { padding: 2.6px 3.3px; font-size: 7.5px; line-height: 1.12; vertical-align: top; }
+.pdf-table .name-col { width: 104px; }
+.pdf-table .text-col { width: 126px; }
+.pdf-table .check-col { width: 22px; vertical-align: middle; }
+.rotate-head { height: 72px; }
+.rotate-head > div { font-size: 6.1px; width: 70px; margin-left: -25px; }
+.group-head { height: 18px; font-size: 7.2px !important; }
+.speed-page .pdf-table th, .speed-page .pdf-table td { font-size: 6.7px; line-height: 1.1; }
+.speed-crew-table .name-col { width: 92px; }
+.speed-crew-table .text-col { width: 104px; }
+.speed-crew-table .check-col { width: 20px; }
+.speed-crew-table .time-col { width: 42px; }
+.speed-crew-table .suggest-col { width: 64px; }
+.speed-crew-table .rotate-head > div { font-size: 5.7px; }
+.team-pdf-table { top: 66px; left: 26px; right: 26px; width: calc(100% - 52px); }
+.team-pdf-table th, .team-pdf-table td { padding: 3px; font-size: 7.4px; line-height: 1.08; }
+.team-pdf-table th { height: 26px; }
+.team-pdf-table .team-col { width: 100px; }
+.team-pdf-table .target-col, .team-pdf-table .actual-col { width: 52px; }
+.team-members-pdf { font-size: 8px !important; }
+.trx-table td, .trx-table th { padding: 1.7px 2px; font-size: 6.1px; line-height: 1.02; }
+.summary-table { width: calc(100% - 110px); margin: 34px auto 0; }
+.summary-table th, .summary-table td { padding: 7px 9px; font-size: 12px; line-height: 1.16; }
+.summary-table th { font-size: 16px; }
+.photo-grid-pdf { grid-template-columns: repeat(5, 1fr); gap: 10px; padding: 62px 28px 0; }
+.photo-grid-pdf img, .photo-grid-pdf .photo-empty { width: 100%; aspect-ratio: 1 / 1; height: auto; max-height: 188px; object-fit: cover; object-position: center; background: #f1f5f9; border: 1px solid #dbe3ea; }
+.layout-grid-pdf, .planogram-grid-pdf { grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 76px 30px 0; }
+.layout-grid-pdf img, .layout-grid-pdf .photo-empty, .planogram-grid-pdf img, .planogram-grid-pdf .photo-empty { width: 100%; height: 398px; object-fit: contain; object-position: center; background: #f8fafc; border: 1px solid #dbe3ea; }
+.print-toolbar { top: 64px; gap: 8px; border-bottom: 1px solid #e2e8f0; }
+
+@media (max-width: 980px) {
+  .report-stage { display: block; padding: 10px 10px 38px; }
+  .pdf-page { margin: 0 auto 18px; box-shadow: 0 12px 34px rgba(15,23,42,.16); }
+  .print-toolbar { position: sticky; top: 0; justify-content: flex-start; overflow-x: auto; }
+  .print-toolbar .btn { min-height: 40px; padding: 8px 10px; white-space: nowrap; }
+}
+
+
+/* v4 PDF overflow and team-table precision */
+.pdf-table th, .pdf-table td,
+.team-pdf-table th, .team-pdf-table td,
+.trx-table td, .trx-table th {
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.behavior-pdf-table th, .behavior-pdf-table td { font-size: 7px; line-height: 1.04; padding: 2px; }
+.behavior-pdf-table .text-col { width: 118px; }
+.behavior-pdf-table .check-col { width: 20px; }
+.speed-page .pdf-title-row h2 { font-size: 25px; max-width: 560px; }
+.speed-page .pdf-subtitle { font-size: 13px; padding-top: 6px; }
+.speed-crew-table th, .speed-crew-table td { font-size: 6.2px !important; line-height: 1.03 !important; padding: 2px !important; }
+.speed-crew-table .name-col { width: 86px; }
+.speed-crew-table .text-col { width: 92px; }
+.speed-crew-table .check-col { width: 18px; }
+.speed-crew-table .time-col { width: 39px; }
+.speed-crew-table .suggest-col { width: 60px; }
+.speed-crew-table .rotate-head { height: 66px; }
+.speed-crew-table .rotate-head > div { font-size: 5.25px; width: 65px; margin-left: -24px; }
+.team-pdf-table { top: 64px; left: 20px; right: 20px; width: calc(100% - 40px); }
+.team-pdf-table th, .team-pdf-table td { font-size: 7px; line-height: 1.05; padding: 2.6px; vertical-align: top; }
+.team-pdf-table th { height: 24px; }
+.team-pdf-table .team-col { width: 120px; }
+.team-pdf-table .target-col { width: 50px; }
+.team-pdf-table .actual-col { width: 48px; }
+.team-members-pdf { font-size: 7.2px !important; line-height: 1.15 !important; text-align: left; white-space: pre-line; background: #fff; }
+.products-cell { padding: 0 !important; }
+.trx-table { table-layout: fixed; }
+.trx-table th:first-child, .trx-table td:first-child { width: 78%; }
+.trx-table th:last-child, .trx-table td:last-child { width: 22%; text-align: center; }
+.trx-table td, .trx-table th { font-size: 5.65px !important; line-height: 1.02 !important; padding: 1.5px 2px !important; }
+.summary-table td { max-height: 360px; }
+
+/* v5 PDF table readability fix - proportional text, safer wrapping, team roles in Team column */
+.pdf-page {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.pdf-title-row {
+  padding: 14px 22px 0 74px;
+  min-height: 58px;
+}
+.pdf-title-row h2 {
+  font-size: 28px;
+  line-height: 1.02;
+  letter-spacing: -0.9px;
+}
+.pdf-subtitle {
+  font-size: 13.5px;
+  line-height: 1.05;
+  padding-top: 7px;
+}
+.pdf-table,
+.team-pdf-table,
+.summary-table,
+.trx-table {
+  border-spacing: 0;
+}
+.pdf-table th,
+.pdf-table td,
+.team-pdf-table th,
+.team-pdf-table td,
+.summary-table th,
+.summary-table td,
+.trx-table th,
+.trx-table td {
+  font-family: Arial, Helvetica, sans-serif;
+  text-rendering: geometricPrecision;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  overflow: hidden;
+}
+
+.behavior-pdf-table {
+  width: calc(100% - 42px);
+  margin: 6px 21px 0;
+}
+.behavior-pdf-table th,
+.behavior-pdf-table td {
+  font-size: 7.8px !important;
+  line-height: 1.12 !important;
+  padding: 2.6px 3px !important;
+  vertical-align: middle !important;
+}
+.behavior-pdf-table th {
+  font-weight: 800;
+}
+.behavior-pdf-table .name-col {
+  width: 118px !important;
+  font-size: 7.9px !important;
+  text-align: left;
+}
+.behavior-pdf-table .check-col {
+  width: 24px !important;
+  text-align: center;
+  font-size: 7.4px !important;
+  padding-left: 1px !important;
+  padding-right: 1px !important;
+}
+.behavior-pdf-table .text-col {
+  width: 126px !important;
+}
+.behavior-pdf-table .group-head {
+  height: 20px !important;
+  font-size: 7.6px !important;
+  text-align: center;
+}
+.behavior-pdf-table .rotate-head {
+  height: 82px !important;
+  padding: 0 !important;
+  vertical-align: bottom !important;
+}
+.behavior-pdf-table .rotate-head > div {
+  transform: rotate(-90deg);
+  width: 78px;
+  margin-left: -28px;
+  margin-bottom: 33px;
+  font-size: 6.15px !important;
+  line-height: 1.02 !important;
+  white-space: nowrap;
+}
+
+.speed-page .pdf-title-row h2 {
+  font-size: 26px !important;
+  max-width: 565px;
+}
+.speed-crew-table {
+  width: calc(100% - 34px);
+  margin: 6px 17px 0;
+}
+.speed-crew-table th,
+.speed-crew-table td {
+  font-size: 6.55px !important;
+  line-height: 1.08 !important;
+  padding: 2.1px 2.4px !important;
+  vertical-align: middle !important;
+}
+.speed-crew-table .name-col {
+  width: 98px !important;
+  font-size: 6.95px !important;
+  text-align: left;
+}
+.speed-crew-table .check-col {
+  width: 20px !important;
+  text-align: center;
+  padding-left: 1px !important;
+  padding-right: 1px !important;
+}
+.speed-crew-table .time-col {
+  width: 42px !important;
+  font-size: 6.3px !important;
+  text-align: center;
+  font-weight: 800;
+}
+.speed-crew-table .text-col {
+  width: 106px !important;
+}
+.speed-crew-table .suggest-col {
+  width: 64px !important;
+  text-align: center;
+  font-size: 6.2px !important;
+}
+.speed-crew-table .rotate-head {
+  height: 78px !important;
+  padding: 0 !important;
+  vertical-align: bottom !important;
+}
+.speed-crew-table .rotate-head > div {
+  transform: rotate(-90deg);
+  width: 74px;
+  margin-left: -27px;
+  margin-bottom: 31px;
+  font-size: 5.55px !important;
+  line-height: 1 !important;
+  white-space: nowrap;
+}
+.speed-crew-table .time-head > div {
+  width: 84px;
+  margin-left: -32px;
+  font-size: 5.2px !important;
+}
+.speed-crew-table .group-head {
+  height: 19px !important;
+  font-size: 7px !important;
+}
+
+.team-speed-page .pdf-title-row h2 {
+  font-size: 25px !important;
+  max-width: 800px;
+}
+.team-pdf-table {
+  top: 66px !important;
+  left: 14px !important;
+  right: 14px !important;
+  width: calc(100% - 28px) !important;
+  table-layout: fixed !important;
+}
+.team-pdf-table th,
+.team-pdf-table td {
+  font-size: 7.2px !important;
+  line-height: 1.12 !important;
+  padding: 2.8px 3px !important;
+  vertical-align: top !important;
+}
+.team-pdf-table th {
+  height: 27px !important;
+  text-align: center;
+  font-weight: 800;
+}
+.team-pdf-table .team-col {
+  width: 130px !important;
+}
+.team-pdf-table .products-col {
+  width: 185px !important;
+}
+.team-pdf-table .target-col {
+  width: 50px !important;
+  text-align: center;
+  font-weight: 800;
+}
+.team-pdf-table .actual-col {
+  width: 48px !important;
+  text-align: center;
+  font-weight: 800;
+}
+.team-pdf-table .note-col,
+.team-pdf-table .note-cell {
+  width: 142px !important;
+}
+.team-members-pdf {
+  background: #fff !important;
+  text-align: left !important;
+  vertical-align: top !important;
+  padding: 4px !important;
+}
+.team-cell-content {
+  display: grid;
+  gap: 5px;
+  align-content: start;
+  min-height: 100%;
+}
+.team-mode-line {
+  font-size: 7.2px;
+  line-height: 1.15;
+  font-weight: 800;
+  text-align: center;
+  padding: 3px 2px;
+  background: #f3f4f6;
+  border: .6px solid #9ca3af;
+}
+.team-role-lines {
+  display: grid;
+  gap: 2px;
+  font-size: 7.4px;
+  line-height: 1.16;
+  font-weight: 800;
+}
+.team-role-lines div {
+  padding: 2px 3px;
+  border-bottom: .5px solid #d1d5db;
+}
+.products-cell {
+  padding: 0 !important;
+  vertical-align: top !important;
+}
+.trx-table {
+  width: 100%;
+  table-layout: fixed !important;
+  border-collapse: collapse;
+}
+.trx-table th,
+.trx-table td {
+  font-size: 6.25px !important;
+  line-height: 1.08 !important;
+  padding: 1.8px 2.2px !important;
+  vertical-align: middle !important;
+}
+.trx-table th {
+  background: #d9f99d !important;
+  text-align: center;
+  font-weight: 800;
+}
+.trx-table .trx-no-col,
+.trx-table .trx-no-cell {
+  width: 27px !important;
+  min-width: 27px !important;
+  max-width: 27px !important;
+  text-align: center;
+  font-weight: 800;
+}
+.trx-table .trx-qty-col,
+.trx-table .trx-qty-cell {
+  width: 25px !important;
+  min-width: 25px !important;
+  max-width: 25px !important;
+  text-align: center;
+  font-weight: 800;
+}
+.trx-table .trx-product-name {
+  font-weight: 600;
+}
+
+/* revamp request: crew table, team cover, summary auto text and centered layout photos */
+.crew-table-pdf {
+  width: calc(100% - 80px);
+  height: 430px;
+  margin: 14px auto 0;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.crew-table-pdf th,
+.crew-table-pdf td {
+  border: 1px solid #111827;
+  padding: 6px 8px;
+  font-size: 15px;
+  line-height: 1.12;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+.crew-table-pdf th {
+  background: #e5e7eb;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 900;
+}
+.crew-table-pdf .crew-no-pdf { width: 46px; text-align: center; font-weight: 900; }
+.crew-table-pdf .crew-photo-cell { width: 96px; text-align: center; padding: 4px; }
+.crew-table-pdf .crew-photo-cell img,
+.crew-table-pdf .crew-photo-cell .avatar-pdf {
+  width: 70px;
+  height: 84px;
+  object-fit: cover;
+  object-position: center;
+  display: inline-block;
+  border: 1px solid #cbd5e1;
+}
+.crew-table-pdf .crew-name-cell { font-weight: 900; text-transform: uppercase; }
+.team-cover-page {
+  background: linear-gradient(135deg, #ffffff 0%, #f0fff7 48%, #eef7ff 100%);
+}
+.team-cover-content {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 12px;
+  text-align: center;
+}
+.team-cover-content h1 {
+  margin: 0;
+  font-size: 58px;
+  line-height: .95;
+  letter-spacing: -2px;
+  color: #0f172a;
+}
+.summary-table {
+  table-layout: auto !important;
+  width: calc(100% - 72px) !important;
+}
+.summary-table th:nth-child(1), .summary-table td:nth-child(1) { width: 20% !important; }
+.summary-table th:nth-child(2), .summary-table td:nth-child(2),
+.summary-table th:nth-child(3), .summary-table td:nth-child(3) { width: 40% !important; white-space: pre-line !important; }
+.layout-grid-pdf, .planogram-grid-pdf { align-items: center; justify-items: center; }
+.layout-grid-pdf img, .layout-grid-pdf .photo-empty,
+.planogram-grid-pdf img, .planogram-grid-pdf .photo-empty {
+  display: block;
+  margin: 0 auto;
+  object-position: center center !important;
+}
+.cover-info { grid-template-columns: 150px 14px 1fr !important; row-gap: 5px !important; font-size: 13.7px !important; }
+
+/* v6 PDF mobile preview and one-table-per-crew layout */
+.pdf-page-frame {
+  width: 960px;
+  height: 540px;
+  position: relative;
+  margin: 0 auto 24px;
+}
+.pdf-page-frame > .pdf-page {
+  margin: 0;
+}
+.crew-single-grid-pdf {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 12px;
+  padding: 58px 32px 0;
+}
+.crew-single-table-pdf {
+  width: 100%;
+  height: 142px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  background: #fff;
+}
+.crew-single-table-pdf th,
+.crew-single-table-pdf td {
+  border: 1px solid #111827;
+  padding: 5px 7px;
+  font-size: 13px;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+  vertical-align: middle;
+}
+.crew-single-table-pdf th {
+  height: 28px;
+  background: #e5e7eb;
+  font-size: 13.5px;
+  font-weight: 900;
+  text-align: left;
+  text-transform: uppercase;
+}
+.crew-single-photo {
+  width: 92px;
+  text-align: center;
+  padding: 4px !important;
+}
+.crew-single-photo img,
+.crew-single-photo .avatar-pdf {
+  width: 72px;
+  height: 92px;
+  object-fit: cover;
+  object-position: center;
+  display: inline-block;
+  border: 1px solid #cbd5e1;
+  background: #e5e7eb;
+}
+.crew-single-table-pdf span {
+  display: block;
+  font-size: 10px;
+  font-weight: 900;
+  color: #64748b;
+  letter-spacing: .04em;
+}
+.crew-single-table-pdf b {
+  display: block;
+  margin-top: 2px;
+  font-size: 15px;
+  font-weight: 900;
+  color: #0f172a;
+}
+.speed-crew-cover-content h1 span {
+  display: block;
+  margin-top: 10px;
+  font-size: 35px;
+  letter-spacing: -1px;
+}
+.report-stage {
+  overflow-x: hidden;
+}
+.exporting-pdf .pdf-page-frame {
+  width: 960px !important;
+  height: 540px !important;
+  margin: 0 !important;
+}
+.exporting-pdf .pdf-page-frame > .pdf-page {
+  transform: none !important;
+  transform-origin: top left !important;
+  box-shadow: none !important;
+}
+@media (max-width: 980px) {
+  .report-stage {
+    --preview-scale: calc((100vw - 24px) / 960);
+    display: grid;
+    justify-items: center;
+    gap: 18px;
+    padding: 10px 0 36px;
+    overflow-x: hidden;
+  }
+  .pdf-page-frame {
+    width: calc(960px * var(--preview-scale));
+    height: calc(540px * var(--preview-scale));
+    margin: 0 auto 4px;
+  }
+  .pdf-page-frame > .pdf-page {
+    transform: scale(var(--preview-scale));
+    transform-origin: top left;
+    box-shadow: 0 12px 34px rgba(15,23,42,.16);
+  }
+  .print-toolbar {
+    top: 0;
+  }
+}
+@media print {
+  .pdf-page-frame {
+    width: 960pt !important;
+    height: 540pt !important;
+    margin: 0 !important;
+    break-after: page;
+    page-break-after: always;
+  }
+  .pdf-page-frame > .pdf-page {
+    transform: none !important;
+    box-shadow: none !important;
+    break-after: auto !important;
+    page-break-after: auto !important;
+  }
+}
+
+/* v6 preview scale variable applied to generated page */
+.pdf-page-frame {
+  --preview-scale: 1;
+}
+.pdf-page-frame > .pdf-page {
+  transform: scale(var(--preview-scale));
+  transform-origin: top left;
+}
+
+
+/* v7/v4 corporate report and slide fixes */
+.crew-single-grid-pdf { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px 12px !important; padding: 58px 30px 0 !important; }
+.crew-single-table-pdf { height: 104px !important; }
+.crew-single-table-pdf th, .crew-single-table-pdf td { padding: 3px 5px !important; font-size: 10.8px !important; line-height: 1.02 !important; }
+.crew-single-table-pdf th { height: 22px !important; font-size: 11.2px !important; }
+.crew-single-photo { width: 68px !important; padding: 3px !important; }
+.crew-single-photo img, .crew-single-photo .avatar-pdf { width: 50px !important; height: 64px !important; }
+.crew-single-table-pdf span { font-size: 8.5px !important; }
+.crew-single-table-pdf b { font-size: 12px !important; margin-top: 1px !important; }
+.behavior-cover-content p, .summary-cover-content p { margin: 0; font-size: 20px; font-weight: 800; color: #475569; }
+.behavior-pdf-table, .speed-crew-table { font-size: 8.4px !important; }
+.behavior-pdf-table th, .behavior-pdf-table td, .speed-crew-table th, .speed-crew-table td { padding: 3px 4px !important; }
+.layout-grid-pdf img, .layout-grid-pdf .photo-empty, .planogram-grid-pdf img, .planogram-grid-pdf .photo-empty { border-radius: 10px; background: #ffffff !important; box-shadow: 0 6px 18px rgba(15,23,42,.08); }
+.layout-grid-pdf, .planogram-grid-pdf { align-items: center !important; justify-items: center !important; }
+.corporate-report-stage .pdf-page { background: #ffffff; color: #0f172a; }
+.corporate-report-stage .pdf-page:before { content: ''; position: absolute; left: 0; top: 0; width: 8px; height: 100%; background: linear-gradient(#00a651 0 50%, #009fe3 50% 100%); z-index: 0; }
+.corporate-report-stage .pdf-title-row { border-bottom: 1px solid #dbe3ea; padding-bottom: 8px; }
+.corporate-report-stage .pdf-table, .corporate-report-stage .summary-table, .corporate-report-stage .team-pdf-table, .corporate-report-stage .crew-single-table-pdf { border-radius: 8px; overflow: hidden; box-shadow: 0 6px 18px rgba(15,23,42,.06); }
+.corporate-report-stage .team-cover-page { background: linear-gradient(135deg, #ffffff, #f8fafc 58%, #eef7ff); }
+.corporate-report-stage .team-cover-content h1 { font-size: 52px; }
+.corporate-report-stage .cover-page-pdf { background: linear-gradient(90deg, #ffffff 0%, #ffffff 61%, #f8fafc 61%, #f8fafc 100%); }
+
+/* v5 PDF precision requested: crew per 6, larger team timing cells, safer summary, professional ending */
+.crew-single-grid-pdf { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px 14px !important; padding: 58px 32px 0 !important; }
+.crew-single-table-pdf { height: 132px !important; }
+.crew-single-table-pdf th, .crew-single-table-pdf td { padding: 5px 7px !important; font-size: 12.8px !important; line-height: 1.08 !important; }
+.crew-single-table-pdf th { height: 28px !important; font-size: 13.4px !important; }
+.crew-single-photo { width: 86px !important; padding: 4px !important; }
+.crew-single-photo img, .crew-single-photo .avatar-pdf { width: 66px !important; height: 84px !important; }
+.crew-single-table-pdf span { font-size: 10px !important; }
+.crew-single-table-pdf b { font-size: 15px !important; margin-top: 2px !important; }
+.team-pdf-table .target-col,
+.team-pdf-table .actual-col,
+.team-pdf-table .note-col,
+.team-pdf-table .note-cell {
+  font-size: 12.5px !important;
+  line-height: 1.08 !important;
+}
+.team-pdf-table .note-cell { padding: 3px 5px !important; }
+.team-pdf-table th.target-col,
+.team-pdf-table th.actual-col,
+.team-pdf-table th.note-col { font-size: 11.5px !important; }
+.summary-table { width: calc(100% - 64px) !important; margin-top: 34px !important; table-layout: fixed !important; }
+.summary-table th, .summary-table td { font-size: 11.8px !important; line-height: 1.12 !important; padding: 6px 8px !important; }
+.summary-table th { font-size: 15.5px !important; }
+.summary-table th:nth-child(1), .summary-table td:nth-child(1) { width: 19% !important; }
+.summary-table th:nth-child(2), .summary-table td:nth-child(2) { width: 43% !important; }
+.summary-table th:nth-child(3), .summary-table td:nth-child(3) { width: 38% !important; }
+.thankyou {
+  font-size: 58px !important;
+  font-weight: 950 !important;
+  letter-spacing: -1.8px;
+  color: #0f172a;
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 60%, #eef7ff 100%);
+}
+.thankyou:before { content: ''; position: absolute; width: 210px; height: 210px; border-radius: 999px; background: rgba(0,166,81,.12); filter: blur(1px); }
+.thankyou:after { content: ''; position: absolute; left: 0; bottom: 0; width: 100%; height: 12px; background: linear-gradient(90deg, #00a651 0 50%, #009fe3 50% 100%); }
+.thankyou { position: relative; }
+.thankyou > * { position: relative; z-index: 1; }
